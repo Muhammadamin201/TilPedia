@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tillar Ensiklopediyasi | 30+ Til Haqida To'liq Ma'lumot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid #e94560;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header h1 i {
+            color: #e94560;
+            margin-right: 15px;
+        }
+
+        .header p {
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        /* Search and Filter */
+        .search-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-input {
+            flex: 1;
+            max-width: 400px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-input::placeholder {
+            color: #aaa;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #e94560;
+            border-color: #e94560;
+        }
+
+        /* Languages Grid */
+        .languages-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        /* Language Card */
+        .language-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .language-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #e94560, #c73b54);
+            color: white;
+            position: relative;
+        }
+
+        .language-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .language-native {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .language-code {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .info-value {
+            color: #e94560;
+            font-weight: 500;
+        }
+
+        .greeting {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .greeting-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        .greeting-script {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .flag {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85%;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 25px;
+            background: linear-gradient(135deg, #e94560, #c73b54);
+            color: white;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .fun-fact {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 40px;
+        }
+
+        /* Loading */
+        .loader {
+            text-align: center;
+            padding: 50px;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .languages-grid {
+                grid-template-columns: 1fr;
+                padding: 15px;
+            }
+            
+            .stats-bar {
+                gap: 20px;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-globe-asia"></i> Tillar Ensiklopediyasi</h1>
+        <p>Dunyoning 30+ tili haqida to'liq ma'lumotlar bazasi</p>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="totalLanguages">0</div>
+                <div class="stat-label">Tillar</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalSpeakers">0</div>
+                <div class="stat-label">Milliard+ So'zlovchi</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalCountries">0</div>
+                <div class="stat-label">Davlatlar</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-container">
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterLanguages('all')">Hammasi</button>
+            <button class="filter-btn" onclick="filterLanguages('europe')">Yevropa</button>
+            <button class="filter-btn" onclick="filterLanguages('asia')">Osiyo</button>
+            <button class="filter-btn" onclick="filterLanguages('middle-east')">Yaqin Sharq</button>
+            <button class="filter-btn" onclick="filterLanguages('africa')">Afrika</button>
+            <button class="filter-btn" onclick="filterLanguages('americas')">Amerika</button>
+        </div>
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 Til nomi yoki davlat bo'yicha qidirish..." onkeyup="searchLanguages()">
+        </div>
+    </div>
+
+    <div class="languages-grid" id="languagesGrid"></div>
+
+    <div class="footer">
+        <p>© 2024 Tillar Ensiklopediyasi | Dunyoning 30+ tili haqida to'liq ma'lumot</p>
+        <p style="font-size: 12px; margin-top: 10px;">Ma'lumotlar turli manbalardan to'plangan | So'nggi yangilanish: 2024</p>
+    </div>
+
+    <!-- Modal -->
+    <div id="languageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // 30+ til ma'lumotlari
+        const languages = [
+            { 
+                name: "O'zbek", native: "Oʻzbek tili", code: "uz", flag: "🇺🇿", continent: "asia",
+                countries: ["O'zbekiston", "Afg'oniston", "Tojikiston", "Qirg'iziston", "Turkmaniston", "Qozog'iston"],
+                era: "15-asr (Chig'atoy tili asosida)", speakers: "35+ million", family: "Turk tillari",
+                greeting: "Assalomu alaykum", writing: "Lotin (avval kirill)", funFact: "O'zbek tili 1928-1940 yillarda lotin alifbosida, 1940-1992 yillarda kirill alifbosida yozilgan. 1992 yildan yana lotin alifbosiga o'tilmoqda.",
+                alphabet: "Lotin (29 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Ingliz", native: "English", code: "en", flag: "🇬🇧🇺🇸", continent: "europe",
+                countries: ["Buyuk Britaniya", "AQSh", "Kanada", "Avstraliya", "Yangi Zelandiya", "Irlandiya", "Janubiy Afrika", "Hindiston", "60+ davlat"],
+                era: "5-asr (Anglo-Sakson)", speakers: "1.5+ milliard", family: "German tillari",
+                greeting: "Hello", writing: "Lotin", funFact: "Ingliz tili dunyodagi eng ko'p o'rganiladigan til. 400 milliondan ortiq kishi ona tili sifatida, 1.1 milliarddan ortiq kishi ikkinchi til sifatida so'zlashadi.",
+                alphabet: "Lotin (26 harf)", difficulty: "Oson/O'rta"
+            },
+            { 
+                name: "Rus", native: "Русский", code: "ru", flag: "🇷🇺", continent: "europe",
+                countries: ["Rossiya", "Belarus", "Qozog'iston", "Qirg'iziston", "Tojikiston", "Ukraina", "Moldova", "Boltiqbo'yi"],
+                era: "10-asr (Kiyev Rusi)", speakers: "260+ million", family: "Slavyan tillari",
+                greeting: "Здравствуйте (Zdravstvuyte)", writing: "Kirill", funFact: "Rus tili Birlashgan Millatlar Tashkilotining 6 rasmiy tilidan biri. Kosmosdagi birinchi til - rus tili.",
+                alphabet: "Kirill (33 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Xitoy", native: "中文 (Zhōngwén)", code: "zh", flag: "🇨🇳", continent: "asia",
+                countries: ["Xitoy", "Tayvan", "Singapur", "Malayziya", "Indoneziya"],
+                era: "Miloddan avvalgi 13-asr", speakers: "1.3+ milliard", family: "Xitoy-Tibet tillari",
+                greeting: "你好 (Nǐ hǎo)", writing: "Xitoy iyerogliflari", funFact: "Xitoy tili dunyodagi eng qadimgi yozuv tizimiga ega tillardan biri. 50,000 dan ortiq iyeroglif mavjud, ammo zamonaviy tilda 3,000-4,000 iyeroglif yetarli.",
+                alphabet: "Iyerogliflar (Hanzi)", difficulty: "Juda qiyin"
+            },
+            { 
+                name: "Arab", native: "العربية", code: "ar", flag: "🇸🇦🇦🇪🇪🇬", continent: "middle-east",
+                countries: ["Saudiya Arabistoni", "Misr", "Iroq", "Suriya", "Iordaniya", "Marokash", "Jazoir", "Tunis", "22 ta davlat"],
+                era: "4-asr (Islomdan oldin)", speakers: "420+ million", family: "Semit tillari",
+                greeting: "السلام عليكم (As-salamu alaykum)", writing: "Arab yozuvi", funFact: "Arab tili Islomning muqaddas tili. Qur'on arab tilida nozil qilingan. Arab alifbosi 28 harfdan iborat.",
+                alphabet: "Arab (28 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Fransuz", native: "Français", code: "fr", flag: "🇫🇷", continent: "europe",
+                countries: ["Fransiya", "Belgiya", "Shveysariya", "Kanada (Kvebek)", "Lyuksemburg", "Monako", "30+ Afrika davlati"],
+                era: "9-asr", speakers: "300+ million", family: "Roman tillari",
+                greeting: "Bonjour", writing: "Lotin", funFact: "Fransuz tili diplomatiya tili sifatida tanilgan. 29 davlatning rasmiy tili.",
+                alphabet: "Lotin (26 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Nemis", native: "Deutsch", code: "de", flag: "🇩🇪", continent: "europe",
+                countries: ["Germaniya", "Avstriya", "Shveysariya", "Lyuksemburg", "Lixtenshteyn", "Belgiya"],
+                era: "8-asr", speakers: "130+ million", family: "German tillari",
+                greeting: "Hallo", writing: "Lotin", funFact: "Nemis tili eng ko'p so'zga ega tillardan biri. Goethe, Schiller, Nietzsche shu tilda ijod qilgan.",
+                alphabet: "Lotin (26 + ß)", difficulty: "O'rta"
+            },
+            { 
+                name: "Ispan", native: "Español", code: "es", flag: "🇪🇸", continent: "europe",
+                countries: ["Ispaniya", "Meksika", "Argentina", "Kolumbiya", "Peru", "Chili", "20+ davlat"],
+                era: "9-asr", speakers: "560+ million", family: "Roman tillari",
+                greeting: "Hola", writing: "Lotin", funFact: "Ispan tili dunyodagi ikkinchi eng ko'p so'zlashiladigan ona tili (xitoy tilidan keyin). 21 davlatning rasmiy tili.",
+                alphabet: "Lotin (27 harf)", difficulty: "Oson"
+            },
+            { 
+                name: "Italyan", native: "Italiano", code: "it", flag: "🇮🇹", continent: "europe",
+                countries: ["Italiya", "Shveysariya", "San-Marino", "Vatikan", "Malta"],
+                era: "10-asr", speakers: "85+ million", family: "Roman tillari",
+                greeting: "Ciao", writing: "Lotin", funFact: "Italyan tili musiqiy terminlarning tili. Opera va klassik musiqa tillaridan biri.",
+                alphabet: "Lotin (21 harf)", difficulty: "Oson"
+            },
+            { 
+                name: "Portugal", native: "Português", code: "pt", flag: "🇵🇹🇧🇷", continent: "europe",
+                countries: ["Portugaliya", "Braziliya", "Angola", "Mozambik", "Cabo Verde", "Gvineya-Bisau", "Sharqiy Timor"],
+                era: "12-asr", speakers: "260+ million", family: "Roman tillari",
+                greeting: "Olá", writing: "Lotin", funFact: "Braziliya dunyodagi eng ko'p portugal tilida so'zlashadigan davlat (210 million).",
+                alphabet: "Lotin (26 harf)", difficulty: "Oson"
+            },
+            { 
+                name: "Yapon", native: "日本語 (Nihongo)", code: "ja", flag: "🇯🇵", continent: "asia",
+                countries: ["Yaponiya"],
+                era: "8-asr", speakers: "125+ million", family: "Yapon tillari",
+                greeting: "こんにちは (Konnichiwa)", writing: "Kanj, Hiragana, Katakana", funFact: "Yapon tilida uch xil yozuv tizimi mavjud. Eng qadimgi yozma yodgorliklar 8-asrga oid.",
+                alphabet: "Kanj + Kana", difficulty: "Juda qiyin"
+            },
+            { 
+                name: "Koreys", native: "한국어 (Hangugeo)", code: "ko", flag: "🇰🇷🇰🇵", continent: "asia",
+                countries: ["Janubiy Koreya", "Shimoliy Koreya", "Xitoy (Yanbyan)"],
+                era: "15-asr (1443)", speakers: "80+ million", family: "Koreys tillari",
+                greeting: "안녕하세요 (Annyeonghaseyo)", writing: "Hangul", funFact: "Koreys alifbosi (Hangul) dunyodagi eng ilmiy alifbo hisoblanadi. 1443-yilda Sejong buyuk qirol tomonidan yaratilgan.",
+                alphabet: "Hangul (24 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Turkiya", native: "Türkçe", code: "tr", flag: "🇹🇷", continent: "asia",
+                countries: ["Turkiya", "Kipr", "Shimoliy Kipr", "Ozarbayjon", "Germaniya (diaspora)"],
+                era: "8-asr (Orxun)", speakers: "85+ million", family: "Turk tillari",
+                greeting: "Merhaba", writing: "Lotin", funFact: "Turkiya tili 1928-yilgacha arab alifbosida yozilgan. Mustafa Kemal Ataturk islohoti bilan lotin alifbosiga o'tilgan.",
+                alphabet: "Lotin (29 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Fors", native: "فارسی (Fārsi)", code: "fa", flag: "🇮🇷", continent: "middle-east",
+                countries: ["Eron", "Afg'oniston (Dari)", "Tojikiston (Tojik)"],
+                era: "6-asr", speakers: "110+ million", family: "Hind-Eron tillari",
+                greeting: "سلام (Salam)", writing: "Arab-Pors", funFact: "Fors tili buyuk shoirlar - Firdavsiy, Rumiy, Hofiz, Sa'diy, Umar Xayyom tillari.",
+                alphabet: "Arab yozuvi (32 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Gujarati", native: "ગુજરાતી", code: "gu", flag: "🇮🇳", continent: "asia",
+                countries: ["Hindiston (Gujarat)", "Pokiston", "AQSh", "Buyuk Britaniya"],
+                era: "12-asr", speakers: "60+ million", family: "Hind-Avropa",
+                greeting: "નમસ્તે (Namaste)", writing: "Gujarati", funFact: "Mahatma Gandining ona tili. Gujarati alifbosi devanagari alifbosiga o'xshaydi.",
+                alphabet: "Gujarati (47 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Panjob", native: "ਪੰਜਾਬੀ", code: "pa", flag: "🇮🇳🇵🇰", continent: "asia",
+                countries: ["Hindiston (Panjob)", "Pokiston (Panjob)", "Kanada", "Buyuk Britaniya"],
+                era: "11-asr", speakers: "120+ million", family: "Hind-Avropa",
+                greeting: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ (Sat Sri Akal)", writing: "Gurmukhi, Shahmukhi", funFact: "Panjob tili dunyodagi eng tez rivojlanayotgan tillardan biri. Kanadada ingliz va fransuzdan keyin uchinchi eng ko'p so'zlashiladigan til.",
+                alphabet: "Gurmukhi (35 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Telugu", native: "తెలుగు", code: "te", flag: "🇮🇳", continent: "asia",
+                countries: ["Hindiston (Andhra Pradesh, Telangana)"],
+                era: "6-asr", speakers: "95+ million", family: "Dravid tillari",
+                greeting: "నమస్కారం (Namaskaram)", writing: "Telugu", funFact: "Telugu tili 'Sharqning italyan tili' deb nomlanadi, chunki so'zlar ko'pincha 'a' bilan tugaydi.",
+                alphabet: "Telugu (56 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Kannada", native: "ಕನ್ನಡ", code: "kn", flag: "🇮🇳", continent: "asia",
+                countries: ["Hindiston (Karnataka)"],
+                era: "5-asr", speakers: "50+ million", family: "Dravid tillari",
+                greeting: "ನಮಸ್ಕಾರ (Namaskara)", writing: "Kannada", funFact: "Kannada tili eng qadimgi Dravid tillaridan biri. Eng qadimgi yozma yodgorlik 5-asrga oid.",
+                alphabet: "Kannada (49 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Malayalam", native: "മലയാളം", code: "ml", flag: "🇮🇳", continent: "asia",
+                countries: ["Hindiston (Kerala)", "Lakshadvip"],
+                era: "9-asr", speakers: "40+ million", family: "Dravid tillari",
+                greeting: "നമസ്കാരം (Namaskaram)", writing: "Malayalam", funFact: "Malayalam tili eng uzun palindrome so'zga ega: 'തിരുവനന്തപുരം'.",
+                alphabet: "Malayalam (53 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Benga", native: "বাংলা", code: "bn", flag: "🇧🇩🇮🇳", continent: "asia",
+                countries: ["Bangladesh", "Hindiston (G'arbiy Bengaliya)"],
+                era: "8-asr", speakers: "265+ million", family: "Hind-Avropa",
+                greeting: "নমস্কার (Nomoskar)", writing: "Bengal", funFact: "Benga tili dunyodagi 5-eng ko'p so'zlashiladigan til. Rabindranath Tagore bu tilda ijod qilgan.",
+                alphabet: "Bengal (50 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Yunon", native: "Ελληνικά", code: "el", flag: "🇬🇷🇨🇾", continent: "europe",
+                countries: ["Gretsiya", "Kipr"],
+                era: "Miloddan avvalgi 14-asr", speakers: "13+ million", family: "Yunon tillari",
+                greeting: "Γειά σου (Yia sou)", writing: "Yunon", funFact: "Yunon tili dunyodagi eng qadimgi yozma tillardan biri. Lotin, kirill va boshqa alifbolarning asosi.",
+                alphabet: "Yunon (24 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Lotin", native: "Lingua Latina", code: "la", flag: "🏛️", continent: "europe",
+                countries: ["Vatikan (rasmiy til)", "Italiya (tarixiy)"],
+                era: "Miloddan avvalgi 6-asr", speakers: "O'lik til (2000+ yil oldin)", family: "Roman tillari",
+                greeting: "Salve", writing: "Lotin", funFact: "Lotin tili zamonaviy roman tillarining (italyan, fransuz, ispan, portugal, rumin) asosi. Tibbiyot, huquq va ilm-fanda hali ham ishlatiladi.",
+                alphabet: "Lotin (23 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Ivrit", native: "עברית", code: "he", flag: "🇮🇱", continent: "middle-east",
+                countries: ["Isroil"],
+                era: "Miloddan avvalgi 10-asr", speakers: "9+ million", family: "Semit tillari",
+                greeting: "שלום (Shalom)", writing: "Ivrit", funFact: "Ivrit tili 2000 yil davomida o'lik til bo'lgan va 19-asrda qayta tiklangan. Bu tarixdagi yagona muvaffaqiyatli til qayta tiklanishi.",
+                alphabet: "Ivrit (22 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Suaxili", native: "Kiswahili", code: "sw", flag: "🇹🇿🇰🇪", continent: "africa",
+                countries: ["Tanzaniya", "Kenya", "Uganda", "Ruanda", "Burundi", "Kongo", "Komor orollari"],
+                era: "10-asr", speakers: "150+ million", family: "Bantu tillari",
+                greeting: "Jambo", writing: "Lotin", funFact: "Suaxili tili Afrikaning eng keng tarqalgan tillaridan biri. Afrikaning Ittifoqi (AU) rasmiy tillaridan biri.",
+                alphabet: "Lotin (24 harf)", difficulty: "Oson"
+            },
+            { 
+                name: "Xausa", native: "Hausa", code: "ha", flag: "🇳🇬", continent: "africa",
+                countries: ["Nigeriya", "Niger", "Gana", "Kamerun", "Chad", "Sudan"],
+                era: "14-asr", speakers: "70+ million", family: "Chad tillari",
+                greeting: "Sannu", writing: "Lotin (ajami)", funFact: "Xausa tili G'arbiy Afrikaning eng keng tarqalgan tili. Lotin va arab alifbolarida yoziladi.",
+                alphabet: "Lotin + Arab", difficulty: "O'rta"
+            },
+            { 
+                name: "Yoruba", native: "Yorùbá", code: "yo", flag: "🇳🇬", continent: "africa",
+                countries: ["Nigeriya", "Benin", "Togo"],
+                era: "13-asr", speakers: "45+ million", family: "Niger-Kongo",
+                greeting: "Ẹ káàrọ", writing: "Lotin", funFact: "Yoruba tili tonlardan foydalanadigan til (3 ton: baland, o'rta, past).",
+                alphabet: "Lotin (25 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Amxar", native: "አማርኛ", code: "am", flag: "🇪🇹", continent: "africa",
+                countries: ["Efiopiya"],
+                era: "13-asr", speakers: "35+ million", family: "Semit tillari",
+                greeting: "ሰላም (Selam)", writing: "Ge'ez", funFact: "Amxar tili Efiopiyaning rasmiy tili. Ge'ez alifbosi dunyodagi eng qadimgi alifbolardan biri.",
+                alphabet: "Ge'ez (33 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Igbo", native: "Igbo", code: "ig", flag: "🇳🇬", continent: "africa",
+                countries: ["Nigeriya"],
+                era: "9-asr", speakers: "40+ million", family: "Niger-Kongo",
+                greeting: "Nnọọ", writing: "Lotin", funFact: "Igbo tili Nigeriyaning 3 asosiy tillaridan biri (Hausa, Yoruba, Igbo).",
+                alphabet: "Lotin (36 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Vyetnam", native: "Tiếng Việt", code: "vi", flag: "🇻🇳", continent: "asia",
+                countries: ["Vyetnam"],
+                era: "10-asr", speakers: "85+ million", family: "Mon-Kxmer",
+                greeting: "Xin chào", writing: "Lotin", funFact: "Vyetnam tili tonlardan foydalanadigan til (6 ton). Avval xitoy iyerogliflarida yozilgan.",
+                alphabet: "Lotin (29 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Tay", native: "ภาษาไทย", code: "th", flag: "🇹🇭", continent: "asia",
+                countries: ["Tailand"],
+                era: "13-asr", speakers: "70+ million", family: "Kadai tillari",
+                greeting: "สวัสดี (Sawasdee)", writing: "Tay", funFact: "Tay alifbosi 44 undosh va 32 unli belgidan iborat. Dunyodagi eng murakkab alifbolardan biri.",
+                alphabet: "Tay (76 harf)", difficulty: "Juda qiyin"
+            },
+            { 
+                name: "Golland", native: "Nederlands", code: "nl", flag: "🇳🇱🇧🇪", continent: "europe",
+                countries: ["Niderlandiya", "Belgiya (Flandriya)", "Surinam"],
+                era: "12-asr", speakers: "25+ million", family: "German tillari",
+                greeting: "Hallo", writing: "Lotin", funFact: "Afrikaans tili Golland tilidan kelib chiqqan.",
+                alphabet: "Lotin (26 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Shved", native: "Svenska", code: "sv", flag: "🇸🇪", continent: "europe",
+                countries: ["Shvetsiya", "Finlyandiya"],
+                era: "13-asr", speakers: "12+ million", family: "German tillari",
+                greeting: "Hej", writing: "Lotin", funFact: "Shved tili Skandinaviyada eng ko'p so'zlashiladigan til.",
+                alphabet: "Lotin (29 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Polyak", native: "Polski", code: "pl", flag: "🇵🇱", continent: "europe",
+                countries: ["Polsha", "AQSh", "Germaniya", "Buyuk Britaniya"],
+                era: "10-asr", speakers: "50+ million", family: "Slavyan tillari",
+                greeting: "Cześć", writing: "Lotin", funFact: "Polyak tili eng murakkab talaffuzga ega slavyan tillaridan biri.",
+                alphabet: "Lotin (32 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Chex", native: "Čeština", code: "cs", flag: "🇨🇿", continent: "europe",
+                countries: ["Chexiya"],
+                era: "12-asr", speakers: "12+ million", family: "Slavyan tillari",
+                greeting: "Ahoj", writing: "Lotin", funFact: "Chex tili Slovak tili bilan o'zaro tushunarli.",
+                alphabet: "Lotin (42 harf)", difficulty: "Qiyin"
+            },
+            { 
+                name: "Rumin", native: "Română", code: "ro", flag: "🇷🇴", continent: "europe",
+                countries: ["Ruminiya", "Moldova"],
+                era: "16-asr", speakers: "25+ million", family: "Roman tillari",
+                greeting: "Bună ziua", writing: "Lotin", funFact: "Rumin tili - yagona roman tili Sharqiy Evropada.",
+                alphabet: "Lotin (31 harf)", difficulty: "O'rta"
+            },
+            { 
+                name: "Vengr", native: "Magyar", code: "hu", flag: "🇭🇺", continent: "europe",
+                countries: ["Vengriya"],
+                era: "10-asr", speakers: "13+ million", family: "Ural tillari",
+                greeting: "Szia", writing: "Lotin", funFact: "Vengr tili Evropadagi eng murakkab tillardan biri. 35 dan ortiq grammatik holat mavjud.",
+                alphabet: "Lotin (44 harf)", difficulty: "Juda qiyin"
+            },
+            { 
+                name: "Fin", native: "Suomi", code: "fi", flag: "🇫🇮", continent: "europe",
+                countries: ["Finlyandiya"],
+                era: "13-asr", speakers: "5.5+ million", family: "Ural tillari",
+                greeting: "Hei", writing: "Lotin", funFact: "Fin tili Vengr va Eston tillari bilan qarindosh.",
+                alphabet: "Lotin (29 harf)", difficulty: "Juda qiyin"
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Total stats
+        document.getElementById('totalLanguages').innerText = languages.length;
+        document.getElementById('totalCountries').innerText = [...new Set(languages.flatMap(l => l.countries))].length;
+        
+        // Format number
+        function formatNumber(num) {
+            if (num.includes('+')) return num;
+            if (num.includes('milliard')) return num;
+            if (num.includes('million')) return num;
+            return num;
+        }
+
+        // Render languages
+        function renderLanguages() {
+            const grid = document.getElementById('languagesGrid');
+            let filtered = languages;
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(lang => lang.continent === currentFilter);
+            }
+            
+            if (currentSearch) {
+                filtered = filtered.filter(lang => 
+                    lang.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    lang.native.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    lang.countries.some(c => c.toLowerCase().includes(currentSearch.toLowerCase()))
+                );
+            }
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="loader">🔍 Hech qanday til topilmadi...</div>';
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(lang => `
+                <div class="language-card" onclick="showLanguageDetail(${languages.indexOf(lang)})">
+                    <div class="card-header">
+                        <div class="language-name">
+                            <span class="flag">${lang.flag}</span> ${lang.name}
+                        </div>
+                        <div class="language-native">${lang.native}</div>
+                        <div class="language-code">${lang.code.toUpperCase()}</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-label"><i class="fas fa-map-marker-alt"></i> Davlatlar:</span>
+                            <span class="info-value">${lang.countries.slice(0, 3).join(', ')}${lang.countries.length > 3 ? '...' : ''}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label"><i class="fas fa-calendar-alt"></i> Paydo bo'lgan:</span>
+                            <span class="info-value">${lang.era}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label"><i class="fas fa-users"></i> So'zlovchilar:</span>
+                            <span class="info-value">${lang.speakers}</span>
+                        </div>
+                        <div class="greeting">
+                            <div class="greeting-text">"${lang.greeting}"</div>
+                            <div class="greeting-script"><i class="fas fa-comment"></i> Salom</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show language detail modal
+        function showLanguageDetail(index) {
+            const lang = languages[index];
+            const modal = document.getElementById('languageModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.innerHTML = `<span class="flag">${lang.flag}</span> ${lang.name} (${lang.native})`;
+            
+            modalBody.innerHTML = `
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-code"></i> ISO kodi:</span>
+                    <span class="info-value">${lang.code.toUpperCase()}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-map-marker-alt"></i> Davlatlar:</span>
+                    <span class="info-value">${lang.countries.join(', ')}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-calendar-alt"></i> Paydo bo'lgan davr:</span>
+                    <span class="info-value">${lang.era}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-users"></i> So'zlovchilar soni:</span>
+                    <span class="info-value">${lang.speakers}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-tree"></i> Til oilasi:</span>
+                    <span class="info-value">${lang.family}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-font"></i> Yozuv tizimi:</span>
+                    <span class="info-value">${lang.writing}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-star"></i> "Salom":</span>
+                    <span class="info-value" style="font-size: 1.2rem;">${lang.greeting}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-signal"></i> O'rganish qiyinligi:</span>
+                    <span class="info-value">${lang.difficulty}</span>
+                </div>
+                <div class="fun-fact">
+                    <i class="fas fa-lightbulb"></i> <strong>Qiziqarli fakt:</strong><br>
+                    ${lang.funFact}
+                </div>
+            `;
+            
+            modal.classList.add('show');
+        }
+
+        // Filter functions
+        function filterLanguages(continent) {
+            currentFilter = continent;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderLanguages();
+        }
+
+        function searchLanguages() {
+            currentSearch = document.getElementById('searchInput').value;
+            renderLanguages();
+        }
+
+        function closeModal() {
+            document.getElementById('languageModal').classList.remove('show');
+        }
+
+        // Close modal on outside click
+        window.onclick = (event) => {
+            const modal = document.getElementById('languageModal');
+            if (event.target === modal) closeModal();
+        }
+
+        // Initial render
+        renderLanguages();
+
+        // Calculate total speakers (approximate)
+        let totalSpeakers = 0;
+        languages.forEach(lang => {
+            let num = lang.speakers.replace('+ million', '').replace('+ milliard', '').replace(' million', '').replace(' milliard', '');
+            if (lang.speakers.includes('milliard')) {
+                totalSpeakers += parseFloat(num) * 1000;
+            } else {
+                totalSpeakers += parseFloat(num);
+            }
+        });
+        document.getElementById('totalSpeakers').innerText = Math.round(totalSpeakers) + '+ Million';
+    </script>
+</body>
+</html>
